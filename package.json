@@ -1,0 +1,19 @@
+{
+  "name": "instafollowiq",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Chrome extension that shows follower counts next to commenters on Instagram posts (desktop).",
+  "scripts": {
+    "test": "node --test \"test/unit/*.test.js\"",
+    "test:e2e": "node --test \"test/e2e/*.test.js\"",
+    "test:all": "node --test \"test/unit/*.test.js\" \"test/e2e/*.test.js\"",
+    "icons": "python3 scripts/make_icons.py",
+    "package": "node scripts/package.js"
+  },
+  "devDependencies": {
+    "playwright": "^1.50.0"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

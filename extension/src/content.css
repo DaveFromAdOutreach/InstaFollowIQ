@@ -1,0 +1,91 @@
+/* InstaFollowIQ follower badge. Every selector is prefixed so nothing leaks into Instagram's UI. */
+
+.ifiq-badge {
+  --ifiq-fg: #737373;
+  --ifiq-bg: rgba(115, 115, 115, 0.12);
+  display: inline-flex;
+  align-items: center;
+  flex: none;
+  box-sizing: border-box;
+  height: 18px;
+  min-width: 18px;
+  margin: 0 0 0 6px;
+  padding: 0 6px;
+  border-radius: 9px;
+  color: var(--ifiq-fg);
+  background: var(--ifiq-bg);
+  font: 600 11px/18px -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  vertical-align: middle;
+  text-decoration: none;
+  cursor: default;
+  user-select: none;
+}
+
+.ifiq-badge[hidden] {
+  display: none !important;
+}
+
+/* Audience-size tiers, light theme (default). */
+.ifiq-badge[data-tier='1'] { --ifiq-fg: #0f766e; --ifiq-bg: rgba(13, 148, 136, 0.12); }
+.ifiq-badge[data-tier='2'] { --ifiq-fg: #1d4ed8; --ifiq-bg: rgba(37, 99, 235, 0.12); }
+.ifiq-badge[data-tier='3'] { --ifiq-fg: #7e22ce; --ifiq-bg: rgba(147, 51, 234, 0.12); }
+.ifiq-badge[data-tier='4'] { --ifiq-fg: #b45309; --ifiq-bg: rgba(245, 158, 11, 0.18); }
+
+/* Dark theme: detected from Instagram's text color, not the OS setting. */
+html[data-ifiq-theme='dark'] .ifiq-badge { --ifiq-fg: #a8a8a8; --ifiq-bg: rgba(168, 168, 168, 0.16); }
+html[data-ifiq-theme='dark'] .ifiq-badge[data-tier='1'] { --ifiq-fg: #2dd4bf; --ifiq-bg: rgba(45, 212, 191, 0.14); }
+html[data-ifiq-theme='dark'] .ifiq-badge[data-tier='2'] { --ifiq-fg: #60a5fa; --ifiq-bg: rgba(96, 165, 250, 0.16); }
+html[data-ifiq-theme='dark'] .ifiq-badge[data-tier='3'] { --ifiq-fg: #c084fc; --ifiq-bg: rgba(192, 132, 252, 0.16); }
+html[data-ifiq-theme='dark'] .ifiq-badge[data-tier='4'] { --ifiq-fg: #fbbf24; --ifiq-bg: rgba(251, 191, 36, 0.16); }
+
+/* Waiting for data: an empty shimmering pill. */
+.ifiq-badge[data-state='idle'],
+.ifiq-badge[data-state='loading'] {
+  width: 30px;
+  background: linear-gradient(90deg, var(--ifiq-bg) 20%, rgba(128, 128, 128, 0.3) 50%, var(--ifiq-bg) 80%);
+  background-size: 300% 100%;
+  animation: ifiq-shimmer 1.4s ease-in-out infinite;
+}
+
+@keyframes ifiq-shimmer {
+  from { background-position: 100% 0; }
+  to { background-position: 0 0; }
+}
+
+.ifiq-badge[data-state='paused'],
+.ifiq-badge[data-state='auth'] {
+  font-weight: 500;
+  font-style: italic;
+  opacity: 0.8;
+}
+
+.ifiq-badge[data-state='error'] {
+  cursor: pointer;
+}
+
+.ifiq-badge[data-state='error']:hover {
+  --ifiq-bg: rgba(128, 128, 128, 0.24);
+}
+
+/* Screen-reader-only suffix (" followers") when the visible label is off. */
+.ifiq-badge .ifiq-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ifiq-badge[data-state='idle'],
+  .ifiq-badge[data-state='loading'] {
+    animation: none;
+  }
+}

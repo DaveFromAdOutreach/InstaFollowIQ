@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Post fixture</title>
+    <!--
+      Test fixture that mirrors the *structure* of Instagram's desktop post view:
+      class-less div/span nesting, profile links as <a href="/user/">, <time>
+      timestamps inside comment permalinks, avatar links holding <img>, an SVG
+      "Verified" mark inside a name link, nested reply threads, and an older
+      layout where the timestamp sits in a footer under the comment text.
+      The e2e test serves it at https://www.instagram.com/p/FIXTURE1/.
+    -->
+    <style>
+      :root { --bg: #fff; --fg: #0c1014; --muted: #737373; --line: #dbdbdb; --media: linear-gradient(135deg, #c7d2fe, #bae6fd 55%, #fde68a); }
+      body.dark { --bg: #000; --fg: #f5f5f5; --muted: #a8a8a8; --line: #262626; --media: linear-gradient(135deg, #312e81, #0c4a6e 55%, #78350f); }
+      * { box-sizing: border-box; }
+      body { margin: 0; background: var(--bg); color: var(--fg); font: 14px/18px -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
+      a { color: inherit; text-decoration: none; }
+      button { font: inherit; background: none; border: 0; padding: 0; color: var(--muted); font-size: 12px; font-weight: 600; cursor: pointer; }
+      img.av { width: 32px; height: 32px; border-radius: 50%; display: block; background: #d4d4d8; }
+      .layout { display: flex; min-height: 100vh; }
+      nav { width: 72px; border-right: 1px solid var(--line); padding: 16px 8px; font-size: 11px; }
+      .stage { flex: 1; display: flex; align-items: center; justify-content: center; padding: 24px; }
+      article { display: flex; width: 935px; height: 600px; border: 1px solid var(--line); }
+      .media { flex: 1; background: var(--media); }
+      .side { width: 405px; display: flex; flex-direction: column; border-left: 1px solid var(--line); }
+      .head { display: flex; align-items: center; gap: 12px; padding: 14px 16px; border-bottom: 1px solid var(--line); }
+      .head .who { display: flex; align-items: center; gap: 4px; font-weight: 600; }
+      .head .loc { font-size: 12px; color: var(--muted); }
+      .follow { color: #0095f6; font-size: 14px; }
+      .comments { flex: 1; overflow-y: auto; padding: 8px 16px; }
+      .row { display: flex; gap: 14px; padding: 8px 0; }
+      .body { flex: 1; min-width: 0; }
+      .line1 { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+      .name { font-weight: 600; }
+      .t { color: var(--muted); font-size: 12px; }
+      .text { display: block; margin-top: 2px; }
+      .text a { color: #00376b; }
+      body.dark .text a { color: #e0f1ff; }
+      .foot { display: flex; gap: 12px; margin-top: 6px; color: var(--muted); font-size: 12px; font-weight: 600; }
+      .replies { margin-left: 46px; }
+      .actions { border-top: 1px solid var(--line); padding: 10px 16px; }
+      .icons { display: flex; gap: 16px; font-size: 20px; margin-bottom: 8px; }
+      .likes { font-weight: 600; }
+      .addc { border-top: 1px solid var(--line); padding: 14px 16px; color: var(--muted); }
+      .more { display: block; margin: 8px auto; font-size: 20px; }
+      .verified { width: 12px; height: 12px; vertical-align: -1px; margin-left: 4px; }
+    </style>
+  </head>
+  <body>
+    <div id="root" class="layout">
+      <nav>
+        <div><a href="/"><span>Home</span></a></div>
+        <div><a href="/explore/"><span>Explore</span></a></div>
+        <div><a href="/me_user/"><img class="av" alt="" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" /><span>Profile</span></a></div>
+      </nav>
+      <div class="stage">
+        <article role="presentation">
+          <div class="media"></div>
+          <div class="side">
+            <div class="head">
+              <a href="/author_one/" role="link"><img class="av" alt="author_one's profile picture" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" /></a>
+              <div>
+                <div class="who">
+                  <span><div><a href="/author_one/" role="link"><span dir="auto">author_one</span></a></div></span>
+                  <span>•</span>
+                  <button class="follow" type="button">Follow</button>
+                </div>
+                <div class="loc"><a href="/explore/locations/123/lisbon-portugal/">Lisbon, Portugal</a></div>
+              </div>
+            </div>
+
+            <div class="comments" id="comments"></div>
+
+            <section class="actions">
+              <div class="icons"><span>♡</span><span>💬</span><span>↗</span></div>
+              <div class="likes">
+                <span>Liked by <a href="/liker_person/" role="link"><span>liker_person</span></a> and <a href="/p/FIXTURE1/liked_by/">others</a></span>
+              </div>
+              <div><a href="/p/FIXTURE1/" class="t"><time datetime="2026-12-01T09:00:00.000Z">2 days ago</time></a></div>
+            </section>
+            <div class="addc">Add a comment…</div>
+          </div>
+        </article>
+      </div>
+    </div>
+
+    <script>
+      if (new URLSearchParams(location.search).get('theme') === 'dark') document.body.classList.add('dark');
+
+      const VERIFIED_SVG =
+        '<svg class="verified" viewBox="0 0 40 40" aria-label="Verified" role="img"><title>Verified</title>' +
+        '<circle cx="20" cy="20" r="18" fill="#0095f6"/><path d="M12 20l6 6 10-12" stroke="#fff" stroke-width="4" fill="none"/></svg>';
+
+      const BLANK = 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7';
+      let cid = 100;
+      function nameLink(user, verified) {
+        return (
+          '<span class="name"><span><div><a href="/' + user + '/" role="link" tabindex="0"><span><span dir="auto">' + user + '</span></span>' +
+          (verified ? VERIFIED_SVG : '') +
+          '</a></div></span></span>'
+        );
+      }
+      function avatar(user) {
+        return '<div><a href="/' + user + '/" role="link" tabindex="-1"><img class="av" alt="' + user + '\'s profile picture" src="' + BLANK + '" /></a></div>';
+      }
+      function time(label) {
+        cid++;
+        return '<span class="t"><a href="/p/FIXTURE1/c/' + cid + '/" role="link"><time datetime="2026-11-29T10:00:00.000Z">' + label + '</time></a></span>';
+      }
+      // Current layout: timestamp on the same line as the name.
+      function comment(c) {
+        return (
+          '<div class="row" data-user="' + c.user + '">' + avatar(c.user) +
+          '<div class="body"><div class="line1">' + nameLink(c.user, c.verified) + time(c.ago || '4d') + '</div>' +
+          '<span class="text" dir="auto">' + c.text + '</span>' +
+          '<div class="foot"><span>' + (c.likes || 0) + ' likes</span><button type="button">Reply</button></div></div></div>'
+        );
+      }
+      // Older layout: name inline with the text, timestamp in a footer, replies nested inside the body.
+      function legacyComment(c, repliesHtml) {
+        return (
+          '<div class="row" data-user="' + c.user + '">' + avatar(c.user) +
+          '<div class="body"><h3><div><a href="/' + c.user + '/" class="name">' + c.user + '</a></div></h3>' +
+          '<span class="text">' + c.text + '</span>' +
+          '<div class="foot">' + time(c.ago || '2w') + '<span>' + (c.likes || 0) + ' likes</span><button type="button">Reply</button></div>' +
+          (repliesHtml || '') + '</div></div>'
+        );
+      }
+
+      const list = document.getElementById('comments');
+      const html = [];
+      // Caption, written by the post author.
+      html.push(comment({ user: 'author_one', ago: '1w', text: 'Golden hour in the old town 🌅 <a href="/explore/tags/lisbon/">#lisbon</a> with <a href="/bob/">@bob</a>' }));
+      html.push(comment({ user: 'alice_wonder', text: 'This light is unreal! cc <a href="/bob/">@bob</a>', likes: 12 }));
+      html.push(comment({ user: 'verified_val', verified: true, text: 'Stunning 😍', likes: 3021 }));
+      html.push(comment({ user: 'small_sam', text: 'Which street is this?', likes: 1 }));
+      html.push(
+        '<div class="thread">' + comment({ user: 'big_ben', text: 'Saving this for my trip', likes: 88 }) +
+          '<div class="replies"><button type="button">— Hide replies</button>' +
+          comment({ user: 'reply_rita', ago: '3d', text: '<a href="/big_ben/">@big_ben</a> go at sunset!', likes: 4 }) +
+          comment({ user: 'reply_ray', ago: '2d', text: '+1', likes: 0 }) +
+          '</div></div>'
+      );
+      html.push(comment({ user: 'ghost_user', text: 'first', likes: 0 }));
+      html.push(legacyComment({ user: 'old_style', text: 'Old layout comment', likes: 2 },
+        '<div class="replies">' + legacyComment({ user: 'legacy_reply', text: 'nested in the body', likes: 0 }) + '</div>'));
+      html.push(comment({ user: 'mid_mia', text: 'Gorgeous colors', likes: 7 }));
+      for (let i = 1; i <= 30; i++) {
+        const n = String(i).padStart(2, '0');
+        html.push(comment({ user: 'filler_' + n, text: 'Comment number ' + i, likes: i }));
+      }
+      html.push('<button type="button" class="more" id="load-more" aria-label="Load more comments">⊕</button>');
+      list.innerHTML = html.join('');
+
+      document.getElementById('load-more').addEventListener('click', () => {
+        const extra = [];
+        for (let i = 1; i <= 5; i++) extra.push(comment({ user: 'more_0' + i, text: 'Loaded later ' + i }));
+        document.getElementById('load-more').insertAdjacentHTML('beforebegin', extra.join(''));
+      });
+
+      // Test hooks.
+      window.__fixture = {
+        // Simulates React replacing a row's markup (which drops foreign nodes like our badge).
+        rerender(user) {
+          const line = list.querySelector('.row[data-user="' + user + '"] .line1');
+          const fresh = line.cloneNode(true);
+          fresh.querySelectorAll('.ifiq-badge').forEach((b) => b.remove());
+          line.replaceWith(fresh);
+        },
+        addComment(user) {
+          document.getElementById('load-more').insertAdjacentHTML('beforebegin', comment({ user, text: 'added' }));
+        },
+      };
+    </script>
+  </body>
+</html>

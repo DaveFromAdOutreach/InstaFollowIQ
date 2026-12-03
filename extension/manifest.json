@@ -1,0 +1,31 @@
+{
+  "manifest_version": 3,
+  "name": "InstaFollowIQ",
+  "short_name": "FollowIQ",
+  "version": "1.0.0",
+  "description": "See each commenter's follower count next to their name in Instagram post comments on desktop.",
+  "minimum_chrome_version": "111",
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_title": "InstaFollowIQ",
+    "default_popup": "popup/popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png"
+    }
+  },
+  "permissions": ["storage"],
+  "content_scripts": [
+    {
+      "matches": ["https://www.instagram.com/*"],
+      "js": ["src/shared.js", "src/service.js", "src/dom.js", "src/content.js"],
+      "css": ["src/content.css"],
+      "run_at": "document_idle"
+    }
+  ]
+}
